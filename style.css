@@ -1,0 +1,305 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #222;
+    line-height: 1.6;
+}
+
+header {
+    background: #15152b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+}
+
+.logo {
+    color: white;
+}
+
+.logo span {
+    color: #8b5cf6;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar ul a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.navbar ul a:hover {
+    color: #a78bfa;
+}
+
+button {
+    cursor: pointer;
+}
+
+#themeBtn, .menu-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+.hero {
+    min-height: 550px;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(135deg, #eeeaff, #f5f6fa);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h3 {
+    color: #7650e8;
+    font-size: 22px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #17172d;
+}
+
+.hero h2 {
+    color: #7650e8;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.btn {
+    display: inline-block;
+    background: #7650e8;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #5733c2;
+}
+
+.profile-circle {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: #7650e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 65px;
+    font-weight: bold;
+    box-shadow: 0 10px 30px #b7a8f5;
+}
+
+.section {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #7650e8;
+}
+
+.section > p {
+    max-width: 800px;
+    margin: auto;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill {
+    background: #7650e8;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 18px auto;
+    max-width: 750px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+    text-align: left;
+    border-left: 5px solid #7650e8;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card span {
+    color: #7650e8;
+    font-weight: bold;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.projects-container .card {
+    margin: 0;
+    width: 100%;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-info a {
+    color: #7650e8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #15152b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Dark mode */
+
+body.dark {
+    background: #10111b;
+    color: white;
+}
+
+body.dark .hero {
+    background: #191a2b;
+}
+
+body.dark .hero h1 {
+    color: white;
+}
+
+body.dark .hero p {
+    color: #ccc;
+}
+
+body.dark .card {
+    background: #202235;
+    color: white;
+}
+
+body.dark .section h2 {
+    color: #a78bfa;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .navbar ul.show {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-circle {
+        width: 170px;
+        height: 170px;
+    }
+}
+
+/* Print resume */
+
+@media print {
+    header, .btn, footer {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .section, .hero {
+        padding: 20px;
+        min-height: auto;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+}
